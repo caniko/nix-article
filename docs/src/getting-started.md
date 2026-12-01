@@ -8,10 +8,10 @@
 nix develop github:caniko/nix-article
 ```
 
-This provides `anx`, `anx-plot`, `figurefit`, `latexmk`, `inkscape`, and all
-Python/LaTeX dependencies in a single shell.
+One shell supplies `anx`, `anx-plot`, `figurefit`, `latexmk`, `inkscape`, and all
+Python/LaTeX dependencies.
 
-To use anx in an existing article project's `flake.nix`:
+For an existing article’s `flake.nix`:
 
 ```nix
 {
@@ -32,8 +32,8 @@ To use anx in an existing article project's `flake.nix`:
 cargo install anx
 ```
 
-The CLI binary is installed as `anx`. You will also need `anx-plot` (Python),
-`figurefit`, `latexmk`, and `lualatex` available separately.
+Cargo installs `anx`. `anx-plot` (Python), `figurefit`, `latexmk`, and
+`lualatex` must be available separately.
 
 ### Python (anx-plot library only)
 
@@ -41,19 +41,18 @@ The CLI binary is installed as `anx`. You will also need `anx-plot` (Python),
 uv add anx-plot
 ```
 
-Installs the `anx_plot` Python package with drawing primitives, sizing,
-colour palette, and export helpers.
+Installs `anx_plot`: drawing primitives, sizing, a colour palette, and export helpers.
 
 ## Quick Start
 
-Scaffold a new article project:
+Scaffold an article:
 
 ```console
 anx init my-article
 cd my-article
 ```
 
-This creates:
+Generated tree:
 
 ```
 my-article/
@@ -64,21 +63,20 @@ my-article/
     panels/             # Generated panel SVGs/PNGs
 ```
 
-Build everything:
+Run the full pipeline:
 
 ```console
 anx build rebuild
 ```
 
-This runs the full pipeline:
-1. `anx sizes sync` — generate `fonts.tex` and `figure_sizes.tex` from Python
-   sizing constants
-2. `anx layout solve` — run FigureFit on all layout TOMLs
+1. `anx sizes sync` — generate `fonts.tex` and `figure_sizes.tex` from
+   Python sizing constants
+2. `anx layout solve` — solve all layout TOMLs with FigureFit
 3. `anx figure all` — export matplotlib panels, compile TikZ, assemble composites
 4. `anx build compile` — compile the LaTeX manuscript
 
 ## Next Steps
 
-- Read the [Concepts](concepts.md) guide for the article lifecycle
-- See [Configuration](configuration.md) for the `article.toml` schema
-- Browse the [anx CLI Reference](cli/anx.md) for subcommands
+- [Concepts](concepts.md): article lifecycle
+- [Configuration](configuration.md): `article.toml` schema
+- [anx CLI Reference](cli/anx.md): subcommands

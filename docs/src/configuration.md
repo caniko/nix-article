@@ -1,7 +1,7 @@
 # Configuration
 
-The `article.toml` file is the project manifest. It is searched upward from the
-current directory.
+Anx searches up from the current directory for the project manifest,
+`article.toml`.
 
 ## `[article]` Section
 
@@ -14,7 +14,7 @@ tex-main = "manuscript.tex"
 | Key        | Default            | Description                        |
 | ---------- | ------------------ | ---------------------------------- |
 | `name`     | `"article"`        | Project name                       |
-| `tex-main` | `"manuscript.tex"` | Path to the main LaTeX file        |
+| `tex-main` | `"manuscript.tex"` | Main LaTeX file path               |
 
 ## `[figures]` Section
 
@@ -29,9 +29,9 @@ composites = "figures/composites"
 | Key          | Default               | Description                            |
 | ------------ | --------------------- | -------------------------------------- |
 | `registry`   | `"figures.toml"`      | Figure registry file                   |
-| `layouts`    | `"figures/layouts"`   | Directory for FigureFit layout TOMLs   |
-| `panels`     | `"figures/panels"`    | Output directory for generated panels  |
-| `composites` | `"figures/composites"`| Output directory for composites        |
+| `layouts`    | `"figures/layouts"`   | FigureFit layout TOML directory       |
+| `panels`     | `"figures/panels"`    | Generated panel output directory     |
+| `composites` | `"figures/composites"`| Composite output directory           |
 
 ## `[tools]` Section
 
@@ -69,9 +69,9 @@ font-panel = 14.0
 
 | Key               | Default                | Description                      |
 | ----------------- | ---------------------- | -------------------------------- |
-| `page-width-mm`   | `210`                  | Page width in mm                 |
-| `page-height-mm`  | `297`                  | Page height in mm                |
-| `margin-mm`       | `25`                   | Margin in mm                     |
+| `page-width-mm`   | `210`                  | Page width (mm)                  |
+| `page-height-mm`  | `297`                  | Page height (mm)                 |
+| `margin-mm`       | `25`                   | Margin (mm)                      |
 | `font-main`       | `"Latin Modern Roman"` | Serif font family                |
 | `font-sans`       | `"Latin Modern Sans"`  | Sans-serif font family           |
 | `font-mono`       | `"Latin Modern Mono"`  | Monospace font family            |
@@ -81,9 +81,9 @@ font-panel = 14.0
 | `font-big`        | `10.0`                 | Title/large font size (pt)       |
 | `font-panel`      | `14.0`                 | Panel letter font size (pt)      |
 
-These values match the constants in `anx_plot.sizing` and are the single source
-of truth. Run `anx sizes sync` to regenerate `tikz/fonts.tex` and
-`figure_sizes.tex` from these settings.
+These defaults mirror the canonical `anx_plot.sizing` constants.
+`anx sizes sync` regenerates `tikz/fonts.tex` and `figure_sizes.tex` from
+those Python constants.
 
 ## `[plugins]` Section
 
@@ -96,8 +96,7 @@ enabled = ["zenodo", "pandoc"]
 | --------- | ------- | --------------------------------- |
 | `enabled` | `[]`    | List of plugin names to activate  |
 
-Each name must correspond to an `anx-plugin-<name>` binary on `$PATH`. See
-[Plugins](plugins.md) for details.
+Each [plugin](plugins.md) needs an `anx-plugin-<name>` binary on `$PATH`.
 
 ## Example
 
@@ -121,5 +120,4 @@ latexmk = "latexmk"
 lualatex = "lualatex"
 ```
 
-All sections are optional — missing values fall back to the defaults shown
-above.
+All sections are optional; omitted values use the defaults above.
