@@ -1,9 +1,8 @@
 # `anx-plot` — Figure generation infrastructure
 
-`anx-plot` provides figure generation infrastructure for the anx article
-toolchain. It ships a shared colour palette (Tol Bright, colourblind-safe),
-sizing constants (single source of truth between Python and LaTeX), drawing
-primitives, solver-driven panel export, and CLI commands.
+`anx-plot` supplies anx with a shared colourblind-safe Tol Bright palette,
+one sizing source for Python and LaTeX, drawing primitives, solver-driven
+panel export, and CLI commands.
 
 ## Submodules
 
@@ -17,7 +16,7 @@ primitives, solver-driven panel export, and CLI commands.
 | [`anx_plot.export`](export.md) | SVG+PNG export pipeline |
 | [`anx_plot.line_style`](line_style.md) | Compact line panel style defaults |
 | [`anx_plot.significance`](significance.md) | Statistical annotation primitives |
-| [`anx_plot.cli`](cli.md) | CLI entry points (Typer app) |
+| [`anx_plot.cli`](#cli) | CLI entry points (Typer app) |
 
 ## CLI
 

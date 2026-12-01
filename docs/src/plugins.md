@@ -2,9 +2,8 @@
 
 ## Convention
 
-A plugin is an executable binary named `anx-plugin-<name>` discovered on
-`$PATH`. When invoked, anx passes a JSON context object via `--plugin-context`
-and reads a JSON result from stdout.
+Anx finds `anx-plugin-<name>` executables on `$PATH`, passes a JSON context
+object via `--plugin-context`, and reads the JSON result from stdout.
 
 ## Protocol
 
@@ -26,8 +25,8 @@ anx-plugin-<name> --plugin-context '<json>'
 
 | Field      | Type     | Description                        |
 | ---------- | -------- | ---------------------------------- |
-| `action`   | `string` | Operation to perform               |
-| `paths`    | `object` | File paths relevant to the action  |
+| `action`   | `string` | Operation                          |
+| `paths`    | `object` | Relevant file paths for this action |
 | `metadata` | `object` | Arbitrary action-specific data     |
 
 ### Output JSON (stdout)
@@ -44,14 +43,13 @@ On failure:
 { "success": false, "error": "message" }
 ```
 
-The plugin exits with code 0 on success, non-zero on failure. Stderr is
-captured and reported on failures.
+Plugins exit 0 on success and non-zero on failure. Anx captures stderr
+and reports it on failure.
 
 ## Discovery
 
-Anx checks `$PATH` for executables matching `anx-plugin-<name>`. If a binary
-is listed in `[plugins] enabled` but not found, anx reports the error and
-continues.
+If a name in `[plugins] enabled` has no matching executable, anx reports the
+error and continues.
 
 ## Configuration
 
@@ -68,38 +66,33 @@ enabled = ["zenodo", "pandoc"]
 
 **Binary**: `anx-plugin-zenodo` (Rust)
 
-Zenodo archival plugin supporting OAuth login, deposition creation, DOI
-reservation, file upload, and publication through the Zenodo API.
+Archive via the Zenodo API:
 
 | Action             | Description                              |
 | ------------------ | ---------------------------------------- |
-| `oauth-login`      | OAuth 2.0 device flow — opens browser    |
-| `deposit-create`   | Create a new draft deposition            |
+| `oauth-login`      | OAuth 2.0 device flow (opens browser)    |
+| `deposit-create`   | Create a draft deposition                |
 | `reserve-doi`      | Reserve a DOI for the draft              |
 | `upload-file`      | Upload a file to the deposition bucket   |
 | `publish`          | Publish the completed deposition         |
 
-Supports both production (`zenodo.org`) and sandbox
-(`sandbox.zenodo.org`) via the `metadata.sandbox` flag.
+Select production (`zenodo.org`) or sandbox (`sandbox.zenodo.org`) via the
+`metadata.sandbox` flag.
 
 ### pandoc
 
 **Binary**: `anx-plugin-pandoc` (Python)
 
-Pandoc ODT export plugin that converts a LaTeX manuscript to ODT format with
-composite figure injection and bibliography support.
-
-| Action       | Description                          |
-| ------------ | ------------------------------------ |
-| `export-odt` | Convert LaTeX manuscript to ODT      |
+`export-odt` converts a LaTeX manuscript to ODT with composite figure
+injection and bibliography support.
 
 Context fields:
 
 | Field            | Default             | Description                       |
 | ---------------- | ------------------- | --------------------------------- |
 | `article_dir`    | —                   | Article root directory            |
-| `tex_main`       | —                   | LaTeX main file (relative)        |
-| `output`         | —                   | Desired ODT filename (relative)   |
+| `tex_main`       | —                   | Main LaTeX file (relative)        |
+| `output`         | —                   | Output ODT filename (relative)   |
 | `pandoc_binary`  | `"pandoc"`          | Pandoc executable                 |
 | `bibliography`   | `"references.bib"`  | BibTeX file (relative)            |
 | `lua_filter`     | —                   | Lua filter for figure injection   |
@@ -107,15 +100,11 @@ Context fields:
 
 ## Writing a Plugin
 
-Create an executable that:
+Your executable must accept `--plugin-context <json>`, parse the JSON context,
+perform the requested action, write the JSON result to stdout, and exit 0
+on success or non-zero on failure.
 
-1. Accepts `--plugin-context <json>`.
-2. Parses the JSON context to determine the action.
-3. Performs the operation.
-4. Writes a JSON result to stdout.
-5. Exits with code 0 on success, non-zero on failure.
-
-Example skeleton in Python:
+Python example:
 
 ```python
 #!/usr/bin/env python
@@ -147,8 +136,8 @@ Name the binary `anx-plugin-my-plugin`, place it on `$PATH`, and add
 
 ## Nix Packaging
 
-Plugins are built as separate derivations and included in the toolchain
-via `symlinkJoin`:
+Plugins are packaged as separate derivations and combined into the toolchain
+with `symlinkJoin`:
 
 ```nix
 pkgs.symlinkJoin {
