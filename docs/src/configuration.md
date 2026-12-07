@@ -30,8 +30,8 @@ composites = "figures/composites"
 | ------------ | --------------------- | -------------------------------------- |
 | `registry`   | `"figures.toml"`      | Figure registry file                   |
 | `layouts`    | `"figures/layouts"`   | FigureFit layout TOML directory       |
-| `panels`     | `"figures/panels"`    | Generated panel output directory     |
-| `composites` | `"figures/composites"`| Composite output directory           |
+| `panels`     | `"figures/panels"`    | LuaLaTeX output directory for `anx figure tikz` (direct Python panel export takes its own output directory) |
+| `composites` | `"figures/composites"`| Reserved; not used by current CLI commands                                                                  |
 
 ## `[tools]` Section
 

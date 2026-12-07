@@ -14,9 +14,11 @@ Compile standalone TikZ `.tex` files from `[figures].layouts` into
 `[figures].panels` with LuaLaTeX (without SVG conversion). Without a `figure`
 filter, `anx figure tikz` (as well as `anx figure all` and `anx build rebuild`)
 attempts **every** `.tex` file in `[figures].layouts`, including FigureFit
-`*_layout.tex` include fragments. The optional `figure` argument filters by
-filename substring; pass a standalone panel filename rather than a FigureFit
-prefix whose `*_layout.tex` is not a standalone document. A nonzero LuaLaTeX
+`*_layout.tex` include fragments. The optional `figure` argument filters by filename stem or substring **without
+`.tex`** (the CLI appends `.tex` to the glob, so passing `diagram_panel.tex`
+silently matches nothing; pass a unique stem or substring such as
+`diagram_panel` rather than a FigureFit prefix whose `*_layout.tex` is not a
+standalone document). A nonzero LuaLaTeX
 exit emits a warning and still returns exit status `0`, so exit `0` does not
 establish a successful compilation and any PDF in `[figures].panels` may be
 missing, stale, or incomplete; failing to launch `lualatex` itself is fatal.
