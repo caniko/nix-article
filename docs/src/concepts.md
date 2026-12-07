@@ -165,9 +165,11 @@ handler only prints arguments and does not assemble images or accept
 
 ## TikZ Compilation
 
-`anx figure tikz` compiles standalone `.tex` files from `[figures].layouts` into
-`[figures].panels` with `lualatex` (without SVG conversion; compilation failures
-warn and exit `0`): diagrams can use LaTeX typesetting and the
+`anx figure tikz` compiles `.tex` files from `[figures].layouts` into
+`[figures].panels` with `lualatex` (without SVG conversion; unfiltered runs
+attempt every `.tex` file including `*_layout.tex` fragments, nonzero LuaLaTeX
+exits warn and return `0` without guaranteeing an up-to-date PDF, and failure
+to launch `lualatex` is fatal): diagrams can use LaTeX typesetting and the
 `synbox`/`synarr`/`synlbl` styles in `tikz/fonts.tex`.
 
 ## Size Synchronisation

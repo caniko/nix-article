@@ -95,11 +95,12 @@ anx build rebuild
 1. `anx sizes sync` — generate `fonts.tex` and `figure_sizes.tex` from
    Python sizing constants
 2. `anx layout solve` — solve all layout TOMLs with FigureFit
-3. `anx figure all` — compile standalone TikZ `.tex` files from
-   `[figures].layouts` into `[figures].panels` (compilation failures only warn
-   and exit `0`) and invoke the `panels` and `composites` steps (both `panels`
-   and `composites` are currently placeholders; call
-   `anx_plot.layout.export_panels` directly for panel export)
+3. `anx figure all` — attempt every `.tex` file in `[figures].layouts`
+   (including `*_layout.tex` fragments) into `[figures].panels` via LuaLaTeX
+   (nonzero LuaLaTeX exits warn and exit `0` without guaranteeing an up-to-date
+   PDF; failure to launch `lualatex` is fatal) and invoke the `panels` and
+   `composites` steps (both `panels` and `composites` are currently
+   placeholders; call `anx_plot.layout.export_panels` directly for panel export)
 4. `anx build compile` — compile the LaTeX manuscript
 
 ## Next Steps
