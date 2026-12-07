@@ -66,6 +66,7 @@ Context fields:
 
 | Field            | Default             | Description                       |
 | ---------------- | ------------------- | --------------------------------- |
+| `action`         | —                   | Required; `"export-odt"`          |
 | `article_dir`    | —                   | Article root directory            |
 | `tex_main`       | —                   | Main LaTeX file (relative)        |
 | `output`         | —                   | Output ODT filename (relative)   |

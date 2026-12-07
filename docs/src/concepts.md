@@ -78,11 +78,12 @@ priority = 1
 panels = ["B", "C"]
 ```
 
-Run the solver:
+Save the spec as `figures/layouts/CF04.toml` and run the solver for that figure
+(avoid bare `anx layout solve` once `*_report.toml` files exist beside specs,
+because the pinned solver rejects report TOMLs that lack `[page]`):
 
 ```console
-anx layout solve               # all layouts
-anx layout solve CF04          # single figure
+anx layout solve CF04
 ```
 
 The solver writes `CF04_report.toml` beside the spec with panel positions as
@@ -91,13 +92,15 @@ fractions and dimensions in millimetres.
 ## Panel Generation (Python)
 
 Each matplotlib panel is a `draw(ax: plt.Axes) -> None` function on pre-sized
-axes. The canonical module entry point is `export_panels()`:
+axes. Call `anx_plot.layout.export_panels()` directly with a prefix matching
+the solved report (e.g. `CF04` for `CF04_report.toml`):
 
 ```python
-# my_figures/fig1_architecture.py
+# my_figures/fig4_example.py
+from anx_plot.layout import export_panels as _export
 from anx_plot.palette import BLUE, RED
 
-def export_panels(output_dir, prefix="CF", **kwargs):
+def export_panels(output_dir, prefix="CF04", **kwargs):
     panel_fns = {
         "A": _draw_overview,
         "B": _draw_detail,

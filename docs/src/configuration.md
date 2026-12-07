@@ -54,32 +54,32 @@ lualatex = "lualatex"
 
 ```toml
 [sizing]
-page-width-mm = 210
-page-height-mm = 297
-margin-mm = 25
-font-main = "Latin Modern Roman"
-font-sans = "Latin Modern Sans"
-font-mono = "Latin Modern Mono"
-font-small = 7.0
-font-base = 8.0
-font-label-axis = 9.0
-font-big = 10.0
-font-panel = 14.0
+page_width_mm = 210
+page_height_mm = 297
+margin_mm = 25
+font_main = "Latin Modern Roman"
+font_sans = "Latin Modern Sans"
+font_mono = "Latin Modern Mono"
+font_small = 7.0
+font_base = 8.0
+font_label_axis = 9.0
+font_big = 10.0
+font_panel = 14.0
 ```
 
 | Key               | Default                | Description                      |
 | ----------------- | ---------------------- | -------------------------------- |
-| `page-width-mm`   | `210`                  | Page width (mm)                  |
-| `page-height-mm`  | `297`                  | Page height (mm)                 |
-| `margin-mm`       | `25`                   | Margin (mm)                      |
-| `font-main`       | `"Latin Modern Roman"` | Serif font family                |
-| `font-sans`       | `"Latin Modern Sans"`  | Sans-serif font family           |
-| `font-mono`       | `"Latin Modern Mono"`  | Monospace font family            |
-| `font-small`      | `7.0`                  | Small font size (pt)             |
-| `font-base`       | `8.0`                  | Base font size (pt)              |
-| `font-label-axis` | `9.0`                  | Axis label font size (pt)        |
-| `font-big`        | `10.0`                 | Title/large font size (pt)       |
-| `font-panel`      | `14.0`                 | Panel letter font size (pt)      |
+| `page_width_mm`   | `210`                  | Page width (mm)                  |
+| `page_height_mm`  | `297`                  | Page height (mm)                 |
+| `margin_mm`       | `25`                   | Margin (mm)                      |
+| `font_main`       | `"Latin Modern Roman"` | Serif font family                |
+| `font_sans`       | `"Latin Modern Sans"`  | Sans-serif font family           |
+| `font_mono`       | `"Latin Modern Mono"`  | Monospace font family            |
+| `font_small`      | `7.0`                  | Small font size (pt)             |
+| `font_base`       | `8.0`                  | Base font size (pt)              |
+| `font_label_axis` | `9.0`                  | Axis label font size (pt)        |
+| `font_big`        | `10.0`                 | Title/large font size (pt)       |
+| `font_panel`      | `14.0`                 | Panel letter font size (pt)      |
 
 These defaults mirror the canonical `anx_plot.sizing` constants. `[sizing]` is
 not used by `anx sizes sync`; that command reads the Python `anx_plot.sizing`
