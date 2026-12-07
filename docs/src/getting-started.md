@@ -71,8 +71,8 @@ Before running a rebuild, create or copy `manuscript.tex` (not created by
 
 Run the full pipeline (on a report-free `figures/layouts/` directory—`anx build rebuild`
 invokes the unfiltered `anx layout solve`, so if `*_report.toml` files already exist from
-an earlier solve, run a named solve such as `anx layout solve CF04` followed by
-`anx build compile` instead):
+an earlier solve, run the four stages below manually, replacing only step 2 with
+`anx layout solve <name>` for each layout spec):
 
 ```console
 anx build rebuild
