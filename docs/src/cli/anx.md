@@ -39,13 +39,16 @@ See [layout reference](./layout.md).
 
 ### `anx figure`
 
-Export matplotlib panels, compile TikZ to SVG, and assemble composite figures.
+Compile TikZ `.tex` files via LuaLaTeX (without SVG conversion) and invoke the
+`panels` and `composites` steps (both `panels` and `composites` are currently
+placeholders that reject forwarded figure filters; call
+`anx_plot.layout.export_panels()` directly for panel export).
 
 ```bash
-anx figure panels [figure]
+anx figure panels
 anx figure tikz [figure]
-anx figure composites [figure]
-anx figure all [figure]
+anx figure composites
+anx figure all
 ```
 
 See [figure reference](./figure.md).

@@ -1,7 +1,7 @@
 # `anx_plot.standard` — High-level figure export framework
 
-Declarative export contracts, panel specs, required-artifact validation,
-heatmap density policies, and common chart finishing for manuscript figures.
+Manuscript figure export contracts, panel specs, required-artifact validation,
+heatmap density policies, and shared chart styling.
 
 ## Spec types
 
@@ -19,7 +19,7 @@ class ArtifactCommand:
     argv: tuple[str, ...]
     def render(self) -> str
 ```
-A shell command stored as argv (diagnostics only).
+Shell command argv (diagnostics only).
 
 ```python
 @dataclass(frozen=True)
@@ -30,7 +30,7 @@ class RequiredArtifact:
     regenerate: ArtifactCommand
     validate: ArtifactCommand
 ```
-A production data dependency required before exporting.
+Data dependency required before export.
 
 ```python
 @dataclass(frozen=True)
@@ -39,7 +39,7 @@ class FigureExportSpec:
     panels: Mapping[str, PanelDrawFn] | Iterable[PanelSpec]
     required_artifacts: Iterable[RequiredArtifact] = ()
 ```
-Declarative export contract for a registered manuscript figure.
+Declarative export contract for a registered figure.
 
 ## Heatmap density types
 
@@ -53,8 +53,8 @@ class HeatmapDensityPolicy:
     min_y_label_cell_height_pt: float = 5.0
     # ... +tick_labelsize_delta, annotation_size_delta
 ```
-Print-size policy for dense heatmaps — thin labels/annotations when cells
-are too small.
+Print-size policy for thinning dense heatmap labels/annotations when cells are
+too small.
 
 ```python
 @dataclass(frozen=True)
@@ -66,7 +66,7 @@ class HeatmapDensityDecision:
     show_annotations: bool; show_colorbar_label: bool
     x_tick_step: int; y_tick_step: int
 ```
-Resolved choices for one rendered heatmap axes.
+Resolved settings for one rendered heatmap axes.
 
 ## Annotation types
 
@@ -99,12 +99,12 @@ required_data_error(
     validate: ArtifactCommand | tuple[str, ...] | str,
 ) -> RuntimeError
 ```
-Create a standard required-data failure error.
+Create a standard required-data error.
 
 ```python
 require_artifacts(artifacts: Iterable[RequiredArtifact]) -> None
 ```
-Fail with a descriptive error if any required artifact is missing.
+Fail descriptively if a required artifact is missing.
 
 ```python
 panel_mapping(
@@ -121,7 +121,8 @@ export_figure(
     prefix: str | None = None,
 ) -> list[Path]
 ```
-Validate required inputs and export a standardized figure spec.
+Check that required input paths exist and export panel files described by the
+spec (does not run validators or assemble a composite).
 
 ```python
 mark_exact_margins(
@@ -141,8 +142,8 @@ finish_exact_panel(
     bottom: float | None = None, top: float | None = None,
 ) -> None
 ```
-Apply fixed panel margins for export-size-sensitive panels. Calls
-`mark_exact_margins` + `solve_left_label_margin` + `solve_bottom_axis_margin`.
+Apply fixed margins for export-size-sensitive panels. Calls
+`mark_exact_margins`, `solve_left_label_margin`, and `solve_bottom_axis_margin`.
 
 ## Chart finishing
 
@@ -155,7 +156,7 @@ empty_panel(
     color: str = "#666666",
 ) -> None
 ```
-Render the standard diagnostic empty panel (centred text, axes off).
+Render the standard empty diagnostic panel: centred text, axes off.
 
 ```python
 add_colorbar(
@@ -184,7 +185,7 @@ finish_axes(
     bottom_legend_cols: int | None = None,
 ) -> None
 ```
-Apply common manuscript chart finishing (labels, grid, tick params, legend).
+Style manuscript chart labels, grid, ticks, and legend.
 
 ## Annotation placement
 
@@ -205,7 +206,9 @@ place_axes_annotation(
     **text_kw,
 ) -> Artist | None
 ```
-Place axes-corner text at the first non-colliding deterministic candidate.
+Use the first collision-free deterministic candidate for axes-corner text; if
+none fits, fall back to the first candidate when `required=True` or return
+`None` otherwise.
 
 ```python
 place_data_annotation(
@@ -248,7 +251,7 @@ ensure_y_headroom(
     fraction: float = 0.16,
 ) -> None
 ```
-Expand the y-axis upper limit so marker/endpoint annotations have room.
+Raise the upper y-axis limit for marker/endpoint annotations.
 
 ## Heatmap finishing
 
@@ -299,4 +302,4 @@ finish_seaborn_heatmap(
     density_policy: HeatmapDensityPolicy | str | None = None,
 ) -> None
 ```
-Apply shared styling to a seaborn heatmap after `sns.heatmap`.
+Apply shared styling after `sns.heatmap`.

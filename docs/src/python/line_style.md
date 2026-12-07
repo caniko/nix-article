@@ -1,6 +1,6 @@
 # `anx_plot.line_style` — Compact line panel style
 
-Shared style defaults for dense multi-series line charts.
+Shared defaults for dense multi-series line charts.
 
 ## Style type
 
@@ -42,7 +42,7 @@ plot_series(
     **kwargs,
 ) -> Any
 ```
-Plot a single data series with compact defaults.
+Plot one series with compact defaults.
 
 ```python
 plot_band(
@@ -56,7 +56,7 @@ plot_band(
     **kwargs,
 ) -> Any
 ```
-Plot a filled uncertainty band via `ax.fill_between`.
+Fill an uncertainty band with `ax.fill_between`.
 
 ```python
 finish_line_panel(
@@ -74,8 +74,7 @@ finish_line_panel(
     style: LinePanelStyle = COMPACT_LINE_STYLE,
 ) -> None
 ```
-Apply consistent finishing (log scales, labels, ticks, grid, legend, exact
-margins) to a line panel.
+Style line panels: log scales, labels, ticks, grid, legend, and exact margins.
 
 ```python
 compact_legend_kwargs(
@@ -84,4 +83,4 @@ compact_legend_kwargs(
     **overrides: Any,
 ) -> dict[str, Any]
 ```
-Return keyword arguments for a compact legend.
+Return compact legend keyword arguments.

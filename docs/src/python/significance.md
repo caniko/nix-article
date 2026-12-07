@@ -1,15 +1,14 @@
 # `anx_plot.significance` — Statistical annotation primitives
 
-Functions for formatting and annotating statistical significance on
-manuscript figures.
+Statistical significance formatting and annotations for manuscript figures.
 
 ## Formatting
 
 ```python
 format_pvalue(p: float, *, style: str = "stars") -> str
 ```
-Format a p-value for display. `style="stars"` returns `"***"`/`"**"`/`"*"`/
-`"ns"`; `style="text"` returns `"$p < 0.001$"` or `"$p = 0.023$"`.
+`style="stars"` returns `"***"`/`"**"`/`"*"`/`"ns"`;
+`style="text"` returns `"$p < 0.001$"` or `"$p = 0.023$"`.
 
 ```python
 format_statistic(
@@ -19,7 +18,7 @@ format_statistic(
     fallback: str = "n/a",
 ) -> str
 ```
-Format a numeric statistic value with given precision.
+Format a numeric statistic to the given precision.
 
 ## Correction
 
@@ -29,8 +28,8 @@ correct_pvalues(
     method: str = "holm",
 ) -> list[float]
 ```
-Apply multiple-comparison correction. Methods: `"holm"` (default),
-`"bonferroni"`, `"fdr_bh"` (Benjamini-Hochberg).
+Correct for multiple comparisons: `"holm"` (default), `"bonferroni"`, or
+`"fdr_bh"` (Benjamini-Hochberg).
 
 ## Annotation
 
@@ -47,7 +46,8 @@ significance_bracket(
     lw: float = 0.8,
 ) -> None
 ```
-Draw a significance bracket between two x-positions with a star/text label.
+Bracket two x-positions with a star/text significance label (star-style
+brackets are skipped when the label is `"ns"`).
 
 ```python
 annotate_omnibus(
@@ -61,7 +61,8 @@ annotate_omnibus(
     color: str = GREY_DARK,
 ) -> None
 ```
-Place an omnibus test result as corner text (e.g. `"ANOVA: F=12.3, p<0.001"`).
+Place the omnibus test result in a corner (e.g.
+`"ANOVA: F = 12.3, $p < 0.001$"` when `test_name="ANOVA: F"`).
 
 ```python
 heatmap_stars(
@@ -87,4 +88,4 @@ annotate_regression(
     color: str = GREY_DARK,
 ) -> None
 ```
-Place an R² + p-value annotation in a corner.
+Annotate a corner with R² and the p-value.

@@ -1,7 +1,7 @@
 # `anx_plot.helpers` — Drawing primitives and layout solvers
 
-Shared drawing primitives for composite manuscript figures. All diagram
-coordinates are in normalized axes space `[0, 1]`.
+Composite manuscript figure primitives. All diagram coordinates use `[0, 1]`
+in axes data space.
 
 ## Diagram primitives
 
@@ -31,7 +31,7 @@ diagram_arrow(
     **kw,
 ) -> None
 ```
-Draw a `FancyArrowPatch` between two data-coordinate points.
+Draw a `FancyArrowPatch` between two points in data coordinates.
 
 ```python
 label_badge(
@@ -49,12 +49,12 @@ Small labelled badge (white background, grey border).
 ```python
 abbreviate_label(value: object, domain: str | None = None) -> str
 ```
-Return a registered abbreviation for `value`; preserve unknowns as-is.
+Abbreviate `value` if registered; otherwise return `str(value)`.
 
 ```python
 abbreviate_labels(values, domain: str | None = None) -> list[str]
 ```
-Batch abbreviation of labels.
+Abbreviate a collection of labels.
 
 ## Layout solvers
 
@@ -67,8 +67,7 @@ solve_left_label_margin(
     min_axes_width: float = 0.05,
 ) -> None
 ```
-Iteratively expand `left` margin so y-axis labels fit inside the figure
-canvas.
+Iteratively expand the `left` margin to fit y-axis labels inside the canvas.
 
 ```python
 solve_bottom_axis_margin(
@@ -78,7 +77,7 @@ solve_bottom_axis_margin(
     max_bottom: float | None = None,
 ) -> None
 ```
-Adjust `bottom` margin so x-axis labels fit inside the canvas.
+Adjust `bottom` to fit x-axis labels inside the canvas.
 
 ```python
 bottom_legend(
@@ -90,7 +89,7 @@ bottom_legend(
     **legend_kw,
 ) -> None
 ```
-Place a legend centred below the axes, auto-solving minimal bottom margin.
+Centre a legend below the axes; solve for minimum bottom margin.
 
 ## Diagnostics
 
@@ -101,5 +100,5 @@ check_figure_clipping(
     tol: float = 0.01,
 ) -> list[str]
 ```
-Check whether any visible artist is clipped by the figure boundary. Returns
-warning strings (empty if clean).
+Return warning strings for figure legends, axis labels, or titles clipped by
+the figure boundary (empty if no clipping was detected in those elements).

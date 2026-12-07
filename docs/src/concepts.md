@@ -1,6 +1,6 @@
 # Concepts
 
-The anx toolchain orchestrates a four-stage article production pipeline:
+The anx article pipeline has four stages:
 
 ```
 sizing → layout → figures → compilation
@@ -8,89 +8,143 @@ sizing → layout → figures → compilation
 
 ## Project Configuration
 
-Every article has an `article.toml` at its root. This declares the article
-name, LaTeX entry point, figure paths, tool binaries, sizing constants, and
-plugin configuration. The `anx` CLI searches upward from the current directory
-to find it.
+Every article has a root `article.toml` declaring its name, LaTeX entry point,
+figure paths, tool binaries, sizing constants, and plugin settings. The `anx`
+CLI searches upward from the current directory to find it.
 
 ## Figure Registry (`figures.toml`)
 
-The registry maps figure slugs to composite numbers, Python modules, and layout
-specs. Each entry looks like:
+Each table is keyed by figure slug and maps it to a composite number, Python
+module, and layout spec:
 
 ```toml
-[architecture]
-number = 1
-module = "my_figures.fig1_architecture"
-layout = "CF01"
+[example]
+number = 4
+module = "my_figures.fig4_example"
+layout = "CF04"
 ```
 
-- **slug** — short identifier (used in CLI filters)
-- **number** — composite figure number (e.g. 1 → CF01)
+- **slug** — short figure identifier
+- **number** — composite figure number (e.g. 4 → CF04)
 - **module** — Python module path, importable from the project root
 - **layout** — basename of the FigureFit spec in `figures/layouts/`
 
 ## Layout Solving with FigureFit
 
-FigureFit is a dynamic-programming layout solver that arranges panels into
-publication-ready composite figures. Layouts are defined as TOML specs:
+FigureFit uses dynamic programming and TOML layout specs to arrange panels
+into publication-ready composites:
 
 ```toml
-[layout]
-width = 160
-height = 100
+[page]
+width_mm = 160          # linewidth (A4 minus margins)
+max_height_mm = 216     # textheight minus caption reserve
+panel_gap_mm = 2.0      # gap between panels within a group
+group_gap_mm = 4.0      # gap between groups (visual separation)
 
-[[groups]]
-kind = "flexible"
-min_panels = 3
+[figure]
+name = "CF04"
 
-  [[groups.alternatives]]
-  [groups.alternatives.A]
-  aspect = [1.5, 1.0]
+# Panels (flat, referenced by groups)
 
-  [[groups.alternatives]]
-  [groups.alternatives.A]
-  aspect = [1.0, 1.0]
-  [groups.alternatives.B]
-  aspect = [1.0, 1.0]
-  [groups.alternatives.C]
-  aspect = [1.0, 1.0]
+[[panel]]
+id = "A"
+aspect = 0.75           # width / height
+
+[[panel]]
+id = "B"
+aspect = 1.5
+
+[[panel]]
+id = "C"
+aspect = 1.2
+
+# Groups (hierarchy, references panels by ID)
+
+[[group]]
+id = "root"
+kind = "composite"
+children = ["left", "right"]
+
+[[group]]
+id = "left"
+kind = "atomic"
+priority = 1
+panels = ["A"]
+
+[[group]]
+id = "right"
+kind = "atomic"
+priority = 1
+panels = ["B", "C"]
 ```
 
-Run the solver:
+Save the spec as `figures/layouts/CF04.toml` and run the solver for that figure
+(avoid bare `anx layout solve` once `*_report.toml` files exist beside specs,
+because the pinned solver rejects report TOMLs that lack `[page]`):
 
 ```console
-anx layout solve               # all layouts
-anx layout solve CF01          # single figure
+anx layout solve CF04
 ```
 
-The solver writes `CF01_report.toml` alongside the spec, containing placed
-panel positions and dimensions in millimetres.
+The solver writes `CF04_report.toml` beside the spec with panel positions as
+fractions and dimensions in millimetres.
 
 ## Panel Generation (Python)
 
-Figure panels are matplotlib-based drawing functions. Each panel is a function
-`draw(ax: plt.Axes) -> None` that draws into a pre-sized axes. The canonical
-module entry point is `export_panels()`:
+Each matplotlib panel is a `draw(ax: plt.Axes) -> None` function on pre-sized
+axes. Call `anx_plot.layout.export_panels()` directly with a prefix matching
+the solved report (e.g. `CF04` for `CF04_report.toml`):
 
 ```python
-# my_figures/fig1_architecture.py
+# my_figures/fig4_example.py
+from pathlib import Path
+import matplotlib.pyplot as plt
+from anx_plot.layout import export_panels as _export
 from anx_plot.palette import BLUE, RED
 
-def export_panels(output_dir, prefix="CF", **kwargs):
+
+def _draw_overview(ax: plt.Axes) -> None:
+    ax.plot([0, 1, 2], [0, 1, 0.5], color=BLUE)
+
+
+def _draw_detail(ax: plt.Axes) -> None:
+    ax.bar(["a", "b"], [0.4, 0.8], color=RED)
+
+
+def _draw_third(ax: plt.Axes) -> None:
+    ax.scatter([0.2, 0.8], [0.3, 0.7], color=BLUE)
+
+
+def export_panels(output_dir=Path("figures/panels"), prefix="CF04"):
     panel_fns = {
         "A": _draw_overview,
         "B": _draw_detail,
+        "C": _draw_third,
     }
-    return _export(panel_fns, output_dir, prefix=prefix)
+    return _export(
+        panel_fns,
+        output_dir,
+        prefix=prefix,
+        report=Path("figures/layouts/CF04_report.toml"),
+    )
+
+
+if __name__ == "__main__":
+    export_panels()
 ```
 
-The `anx figure panels` subcommand imports the module and exports each panel
-at its solver-determined print size as SVG + PNG.
+Run it from the article root with the project Python interpreter:
+
+```console
+uv run python my_figures/fig4_example.py
+```
+
+`anx figure panels` is currently a placeholder: its Python handler only prints
+the forwarded arguments and does not accept `--figure`, import registry
+modules, or export files. Call `anx_plot.layout.export_panels` directly for
+panel export.
 
 ### anx-plot Library
-
-The Python library provides:
 
 - **`sizing`** — `FIGWIDTH_IN`, font sizes, DPI, `generate_latex_fonts()`
 - **`palette`** — Tol Bright colour scheme (colorblind-safe)
@@ -105,26 +159,29 @@ The Python library provides:
 
 ## Composite Assembly
 
-After panels are exported, `anx figure composites` assembles individual panel
-SVGs into the final composite figure image based on the solver report's
-placement data.
+`anx figure composites` is likewise currently a placeholder whose Python
+handler only prints arguments and does not assemble images or accept
+`--figure`.
 
 ## TikZ Compilation
 
-TikZ panels (`.tex` files in `figures/layouts/`) are compiled via `lualatex`
-to SVG. This step handles diagram-style panels that benefit from LaTeX
-typesetting and the `synbox`/`synarr`/`synlbl` TikZ styles defined in
-`tikz/fonts.tex`.
+`anx figure tikz` compiles `.tex` files from `[figures].layouts` into
+`[figures].panels` with `lualatex` (without SVG conversion; unfiltered runs
+attempt every `.tex` file including `*_layout.tex` fragments, nonzero LuaLaTeX
+exits warn and return `0` without guaranteeing an up-to-date PDF, and failure
+to launch `lualatex` is fatal): diagrams can use LaTeX typesetting and the
+`synbox`/`synarr`/`synlbl` styles in `tikz/fonts.tex`.
 
 ## Size Synchronisation
 
-Sizing constants live in `anx_plot.sizing` (Python) as the single source of
-truth. Run `anx sizes sync` to regenerate:
+Python’s `anx_plot.sizing` is the single source of truth for sizing constants.
+Run `anx sizes sync` to regenerate:
 
 - **`tikz/fonts.tex`** — `\synSmall`, `\synBase`, `\synLabel`, `\synTitle` macros
   and TikZ styles matching Python font sizes
-- **`figure_sizes.tex`** — `\linewidth`, `\maxfigheight`, and `\setkeys{Gin}`
-  defaults so LaTeX includes figures at native resolution with zero scaling
+- **`figure_sizes.tex`** — sets default `\setkeys{Gin}` graphics width to the
+  existing `\linewidth`, preserves aspect ratio (`keepaspectratio`), and defines
+  `\maxfigheight`
 
 ## LaTeX Compilation
 
@@ -133,6 +190,6 @@ rebuild` runs the full pipeline: sync → solve → figures → compile.
 
 ## Plugin Architecture
 
-Plugins extend anx with custom behaviour. A plugin is a binary named
-`anx-plugin-<name>` on `$PATH`, invoked with `--plugin-context <json>`. See
-[Plugins](plugins.md) for details.
+[Plugins](plugins.md) are standalone `anx-plugin-<name>` binaries invoked
+directly with `--plugin-context <json>` (the `anx` CLI does not yet invoke them
+automatically; `[plugins].enabled` in `article.toml` is reserved).

@@ -1,44 +1,57 @@
 # `anx figure` — Figure generation and assembly
 
-## `anx figure panels [figure]`
+<a id="anx-figure-panels-figure"></a>
+## `anx figure panels`
 
-Export matplotlib panels at the sizes determined by the FigureFit solver.
-
-Each panel script in `figures/panels/` is run with its target dimensions
-(width, height) read from the corresponding `_report.toml`. Output files
-land in `figures/panels/` alongside the scripts.
+Currently a placeholder: its Python handler only prints the forwarded arguments,
+rejects the forwarded figure filter (`--figure`), and does not import registry
+modules or export files. Call `anx_plot.layout.export_panels()` directly to
+export matplotlib panels.
 
 ## `anx figure tikz [figure]`
 
-Compile TikZ `.tex` panel files to SVG via LuaLaTeX.
+Compile standalone TikZ `.tex` files from `[figures].layouts` into
+`[figures].panels` with LuaLaTeX (without SVG conversion). Without a `figure`
+filter, `anx figure tikz` (as well as `anx figure all` and `anx build rebuild`)
+attempts **every** `.tex` file in `[figures].layouts`, including FigureFit
+`*_layout.tex` include fragments. The optional `figure` argument filters by filename stem or substring **without
+`.tex`** (the CLI appends `.tex` to the glob, so passing `diagram_panel.tex`
+silently matches nothing; pass a unique stem or substring such as
+`diagram_panel` rather than a FigureFit prefix whose `*_layout.tex` is not a
+standalone document). A nonzero LuaLaTeX
+exit emits a warning and still returns exit status `0`, so exit `0` does not
+establish a successful compilation and any PDF in `[figures].panels` may be
+missing, stale, or incomplete; failing to launch `lualatex` itself is fatal.
 
-Requires LuaLaTeX with `svg` package support. The generated SVGs are
-placed in the build output directory for inclusion in the manuscript.
+<a id="anx-figure-composites-figure"></a>
+## `anx figure composites`
 
-## `anx figure composites [figure]`
+Currently a placeholder: its Python handler only prints the forwarded arguments,
+rejects the forwarded figure filter (`--figure`), and does not assemble
+composite figures.
 
-Assemble composite figures from individual panels.
+<a id="anx-figure-all-figure"></a>
+## `anx figure all`
 
-Reads the `<prefix>_layout.tex` output from `anx layout solve` and
-produces the final multi-panel figure SVGs.
+Run the three figure steps in sequence:
 
-## `anx figure all [figure]`
-
-Run all figure steps in sequence:
-
-1. `panels` — export matplotlib panels
-2. `tikz` — compile TikZ to SVG
-3. `composites` — assemble composite figures
+1. `panels` — placeholder (does not export panels)
+2. `tikz` — compile every `.tex` file in `[figures].layouts` (including
+   `*_layout.tex` fragments) into `[figures].panels` with LuaLaTeX (nonzero
+   LuaLaTeX exits only warn and return `0`, leaving PDFs potentially missing,
+   stale, or incomplete; failing to launch `lualatex` is fatal)
+3. `composites` — placeholder (does not assemble composites)
 
 ### Optional figure argument
 
-If a `figure` name is given, only that figure is processed. When omitted,
-all figures are processed.
+An optional `figure` filename substring is accepted by `anx figure tikz`;
+`panels` and `composites` currently reject forwarded figure filters (so
+`anx figure all` should be called without a figure filter).
 
 ```bash
-# Process all figures
+# Run all figure steps
 anx figure all
 
-# Process only figure-3
-anx figure all figure-3
+# Compile a single standalone TikZ panel (matches filename substring)
+anx figure tikz diagram_panel
 ```

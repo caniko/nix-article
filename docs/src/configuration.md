@@ -1,20 +1,20 @@
 # Configuration
 
-The `article.toml` file is the project manifest. It is searched upward from the
-current directory.
+Anx searches up from the current directory for the project manifest,
+`article.toml`.
 
 ## `[article]` Section
 
 ```toml
 [article]
 name = "my-article"
-tex-main = "manuscript.tex"
+tex_main = "manuscript.tex"
 ```
 
 | Key        | Default            | Description                        |
 | ---------- | ------------------ | ---------------------------------- |
 | `name`     | `"article"`        | Project name                       |
-| `tex-main` | `"manuscript.tex"` | Path to the main LaTeX file        |
+| `tex_main` | `"manuscript.tex"` | Main LaTeX file path               |
 
 ## `[figures]` Section
 
@@ -29,9 +29,9 @@ composites = "figures/composites"
 | Key          | Default               | Description                            |
 | ------------ | --------------------- | -------------------------------------- |
 | `registry`   | `"figures.toml"`      | Figure registry file                   |
-| `layouts`    | `"figures/layouts"`   | Directory for FigureFit layout TOMLs   |
-| `panels`     | `"figures/panels"`    | Output directory for generated panels  |
-| `composites` | `"figures/composites"`| Output directory for composites        |
+| `layouts`    | `"figures/layouts"`   | FigureFit layout TOML directory       |
+| `panels`     | `"figures/panels"`    | LuaLaTeX output directory for `anx figure tikz` (direct Python panel export takes its own output directory) |
+| `composites` | `"figures/composites"`| Reserved; not used by current CLI commands                                                                  |
 
 ## `[tools]` Section
 
@@ -54,36 +54,38 @@ lualatex = "lualatex"
 
 ```toml
 [sizing]
-page-width-mm = 210
-page-height-mm = 297
-margin-mm = 25
-font-main = "Latin Modern Roman"
-font-sans = "Latin Modern Sans"
-font-mono = "Latin Modern Mono"
-font-small = 7.0
-font-base = 8.0
-font-label-axis = 9.0
-font-big = 10.0
-font-panel = 14.0
+page_width_mm = 210
+page_height_mm = 297
+margin_mm = 25
+font_main = "Latin Modern Roman"
+font_sans = "Latin Modern Sans"
+font_mono = "Latin Modern Mono"
+font_small = 7.0
+font_base = 8.0
+font_label_axis = 9.0
+font_big = 10.0
+font_panel = 14.0
 ```
 
 | Key               | Default                | Description                      |
 | ----------------- | ---------------------- | -------------------------------- |
-| `page-width-mm`   | `210`                  | Page width in mm                 |
-| `page-height-mm`  | `297`                  | Page height in mm                |
-| `margin-mm`       | `25`                   | Margin in mm                     |
-| `font-main`       | `"Latin Modern Roman"` | Serif font family                |
-| `font-sans`       | `"Latin Modern Sans"`  | Sans-serif font family           |
-| `font-mono`       | `"Latin Modern Mono"`  | Monospace font family            |
-| `font-small`      | `7.0`                  | Small font size (pt)             |
-| `font-base`       | `8.0`                  | Base font size (pt)              |
-| `font-label-axis` | `9.0`                  | Axis label font size (pt)        |
-| `font-big`        | `10.0`                 | Title/large font size (pt)       |
-| `font-panel`      | `14.0`                 | Panel letter font size (pt)      |
+| `page_width_mm`   | `210`                  | Page width (mm)                  |
+| `page_height_mm`  | `297`                  | Page height (mm)                 |
+| `margin_mm`       | `25`                   | Margin (mm)                      |
+| `font_main`       | `"Latin Modern Roman"` | Serif font family                |
+| `font_sans`       | `"Latin Modern Sans"`  | Sans-serif font family           |
+| `font_mono`       | `"Latin Modern Mono"`  | Monospace font family            |
+| `font_small`      | `7.0`                  | Small font size (pt)             |
+| `font_base`       | `8.0`                  | Base font size (pt)              |
+| `font_label_axis` | `9.0`                  | Axis label font size (pt)        |
+| `font_big`        | `10.0`                 | Title/large font size (pt)       |
+| `font_panel`      | `14.0`                 | Panel letter font size (pt)      |
 
-These values match the constants in `anx_plot.sizing` and are the single source
-of truth. Run `anx sizes sync` to regenerate `tikz/fonts.tex` and
-`figure_sizes.tex` from these settings.
+These defaults mirror the canonical `anx_plot.sizing` constants. Although the
+underscore-spelled `[sizing]` keys deserialize from `article.toml`, no `anx`
+CLI command currently uses `[sizing]`: `anx sizes sync` reads the Python
+`anx_plot.sizing` constants directly to regenerate `tikz/fonts.tex` and
+`figure_sizes.tex`.
 
 ## `[plugins]` Section
 
@@ -92,12 +94,12 @@ of truth. Run `anx sizes sync` to regenerate `tikz/fonts.tex` and
 enabled = ["zenodo", "pandoc"]
 ```
 
-| Key       | Default | Description                       |
-| --------- | ------- | --------------------------------- |
-| `enabled` | `[]`    | List of plugin names to activate  |
+| Key       | Default | Description                                               |
+| --------- | ------- | --------------------------------------------------------- |
+| `enabled` | `[]`    | Reserved list of plugin names (not yet read by `anx` CLI) |
 
-Each name must correspond to an `anx-plugin-<name>` binary on `$PATH`. See
-[Plugins](plugins.md) for details.
+Each [plugin](plugins.md) is packaged as a standalone `anx-plugin-<name>`
+binary invoked directly.
 
 ## Example
 
@@ -106,7 +108,7 @@ Minimal complete configuration:
 ```toml
 [article]
 name = "my-article"
-tex-main = "manuscript.tex"
+tex_main = "manuscript.tex"
 
 [figures]
 registry = "figures.toml"
@@ -121,5 +123,4 @@ latexmk = "latexmk"
 lualatex = "lualatex"
 ```
 
-All sections are optional — missing values fall back to the defaults shown
-above.
+All sections are optional; omitted values use the defaults above.
