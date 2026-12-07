@@ -2,43 +2,39 @@
 
 ## `anx figure panels [figure]`
 
-Export matplotlib panels at the sizes determined by the FigureFit solver.
-
-Each panel script in `figures/panels/` is run with its target dimensions
-(width, height) read from the corresponding `_report.toml`. Output files
-land in `figures/panels/` alongside the scripts.
+Currently a placeholder: its Python handler only prints the forwarded arguments,
+rejects the forwarded figure filter (`--figure`), and does not import registry
+modules or export files. Call `anx_plot.layout.export_panels()` directly to
+export matplotlib panels.
 
 ## `anx figure tikz [figure]`
 
-Compile TikZ `.tex` panel files to SVG via LuaLaTeX.
-
-Requires LuaLaTeX with `svg` package support. The generated SVGs are
-placed in the build output directory for inclusion in the manuscript.
+Compile TikZ `.tex` files with LuaLaTeX (without SVG conversion).
 
 ## `anx figure composites [figure]`
 
-Assemble composite figures from individual panels.
-
-Reads the `<prefix>_layout.tex` output from `anx layout solve` and
-produces the final multi-panel figure SVGs.
+Currently a placeholder: its Python handler only prints the forwarded arguments,
+rejects the forwarded figure filter (`--figure`), and does not assemble
+composite figures.
 
 ## `anx figure all [figure]`
 
-Run all figure steps in sequence:
+Run the three figure steps in sequence:
 
-1. `panels` — export matplotlib panels
-2. `tikz` — compile TikZ to SVG
-3. `composites` — assemble composite figures
+1. `panels` — placeholder (does not export panels)
+2. `tikz` — compile TikZ `.tex` files with LuaLaTeX
+3. `composites` — placeholder (does not assemble composites)
 
 ### Optional figure argument
 
-If a `figure` name is given, only that figure is processed. When omitted,
-all figures are processed.
+An optional `figure` name is accepted by `anx figure tikz`; `panels` and
+`composites` currently reject forwarded figure filters (so `anx figure all`
+should be called without a figure filter).
 
 ```bash
-# Process all figures
+# Run all figure steps
 anx figure all
 
-# Process only figure-3
-anx figure all figure-3
+# Compile TikZ for a single figure
+anx figure tikz CF04
 ```

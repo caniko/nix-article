@@ -18,14 +18,14 @@ Each table is keyed by figure slug and maps it to a composite number, Python
 module, and layout spec:
 
 ```toml
-[architecture]
-number = 1
-module = "my_figures.fig1_architecture"
-layout = "CF01"
+[example]
+number = 4
+module = "my_figures.fig4_example"
+layout = "CF04"
 ```
 
 - **slug** — short figure identifier
-- **number** — composite figure number (e.g. 1 → CF01)
+- **number** — composite figure number (e.g. 4 → CF04)
 - **module** — Python module path, importable from the project root
 - **layout** — basename of the FigureFit spec in `figures/layouts/`
 
@@ -97,16 +97,22 @@ the solved report (e.g. `CF04` for `CF04_report.toml`):
 
 ```python
 # my_figures/fig4_example.py
+from pathlib import Path
 from anx_plot.layout import export_panels as _export
 from anx_plot.palette import BLUE, RED
 
-def export_panels(output_dir, prefix="CF04", **kwargs):
+def export_panels(output_dir=Path("figures/panels"), prefix="CF04", **kwargs):
     panel_fns = {
         "A": _draw_overview,
         "B": _draw_detail,
         "C": _draw_third,
     }
-    return _export(panel_fns, output_dir, prefix=prefix)
+    return _export(
+        panel_fns,
+        output_dir,
+        prefix=prefix,
+        report=Path("figures/layouts/CF04_report.toml"),
+    )
 ```
 
 `anx figure panels` is currently a placeholder: its Python handler only prints

@@ -10,11 +10,15 @@ recompiles what has changed since the last run.
 
 ## `anx build rebuild`
 
-Full pipeline from scratch. Runs the following steps in order:
+Full pipeline from scratch (requires a report-free `figures/layouts/`
+directory, because step 2 invokes the unfiltered `anx layout solve` which
+fails on existing `*_report.toml` files; if reports already exist, run the
+four stages manually, replacing step 2 with `anx layout solve <name>` for each
+layout spec). Runs the following steps in order:
 
 1. **`anx sizes sync`** — regenerate font and figure-size TeX files
 2. **`anx layout solve`** — solve all figure layouts
-3. **`anx figure all`** — export panels, compile TikZ, assemble composites
+3. **`anx figure all`** — compile TikZ `.tex` files via LuaLaTeX and invoke the placeholder `panels` and `composites` steps
 4. **`anx build compile`** — final LaTeX compilation
 
 ```bash

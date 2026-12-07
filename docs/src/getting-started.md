@@ -67,7 +67,17 @@ my-article/
 ```
 
 Before running a rebuild, create or copy `manuscript.tex` (not created by
-`anx init`) and ensure the `[tools].python` interpreter can import `anx_plot`.
+`anx init`) and set up a Python environment that can import `anx_plot`. A fresh
+`anx init` scaffold has no `pyproject.toml`, so either initialize one and add
+`anx_plot`:
+
+```console
+uv init --bare --python 3.13
+uv add /path/to/nix-article
+```
+
+and set `[tools].python` in `article.toml` (for example `python = ".venv/bin/python"`),
+or point `[tools].python` directly at an interpreter that already imports `anx_plot`.
 
 Run the full pipeline (on a report-free `figures/layouts/` directory—`anx build rebuild`
 invokes the unfiltered `anx layout solve`, so if `*_report.toml` files already exist from

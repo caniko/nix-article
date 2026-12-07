@@ -15,14 +15,17 @@ For each layout spec `<prefix>.toml`, generates:
 ### Optional figure argument
 
 If a `figure` name is given, only the layout spec matching that figure is
-solved. When omitted, all layout specs are solved.
+solved. When omitted, `anx layout solve` passes every `.toml` in
+`figures/layouts/` to FigureFit—including previously generated `*_report.toml`
+files, which FigureFit rejects. If `*_report.toml` files already exist, either
+remove them first or pass a named layout spec such as `anx layout solve CF04`.
 
 ```bash
-# Solve all figures
+# Solve all layout specs (requires a report-free figures/layouts/ directory)
 anx layout solve
 
-# Solve only figure-3
-anx layout solve figure-3
+# Solve a single named layout spec (safe when *_report.toml files already exist)
+anx layout solve CF04
 ```
 
 ## `anx layout check`
