@@ -81,9 +81,11 @@ font_panel = 14.0
 | `font_big`        | `10.0`                 | Title/large font size (pt)       |
 | `font_panel`      | `14.0`                 | Panel letter font size (pt)      |
 
-These defaults mirror the canonical `anx_plot.sizing` constants. `[sizing]` is
-not used by `anx sizes sync`; that command reads the Python `anx_plot.sizing`
-constants directly to regenerate `tikz/fonts.tex` and `figure_sizes.tex`.
+These defaults mirror the canonical `anx_plot.sizing` constants. Although the
+underscore-spelled `[sizing]` keys deserialize from `article.toml`, no `anx`
+CLI command currently uses `[sizing]`: `anx sizes sync` reads the Python
+`anx_plot.sizing` constants directly to regenerate `tikz/fonts.tex` and
+`figure_sizes.tex`.
 
 ## `[plugins]` Section
 

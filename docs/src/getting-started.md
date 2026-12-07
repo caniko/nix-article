@@ -83,9 +83,10 @@ uv add /path/to/nix-article
 and set `[tools].python` in `article.toml` (for example `python = ".venv/bin/python"`),
 or point `[tools].python` directly at an interpreter that already imports `anx_plot`.
 
-Run the full pipeline (on a report-free `figures/layouts/` directory—`anx build rebuild`
-invokes the unfiltered `anx layout solve`, so if `*_report.toml` files already exist from
-an earlier solve, run the four stages below manually, replacing only step 2 with
+Run the full pipeline (on a report-free `[figures].layouts` directory—default
+`figures/layouts/`—because `anx build rebuild` invokes the unfiltered
+`anx layout solve`, so if `*_report.toml` files already exist from an earlier
+solve, run the four stages below manually, replacing only step 2 with
 `anx layout solve <name>` for each layout spec):
 
 ```console

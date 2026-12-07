@@ -1,6 +1,7 @@
 # `anx figure` — Figure generation and assembly
 
-## `anx figure panels [figure]`
+<a id="anx-figure-panels-figure"></a>
+## `anx figure panels`
 
 Currently a placeholder: its Python handler only prints the forwarded arguments,
 rejects the forwarded figure filter (`--figure`), and does not import registry
@@ -20,13 +21,15 @@ exit emits a warning and still returns exit status `0`, so exit `0` does not
 establish a successful compilation and any PDF in `[figures].panels` may be
 missing, stale, or incomplete; failing to launch `lualatex` itself is fatal.
 
-## `anx figure composites [figure]`
+<a id="anx-figure-composites-figure"></a>
+## `anx figure composites`
 
 Currently a placeholder: its Python handler only prints the forwarded arguments,
 rejects the forwarded figure filter (`--figure`), and does not assemble
 composite figures.
 
-## `anx figure all [figure]`
+<a id="anx-figure-all-figure"></a>
+## `anx figure all`
 
 Run the three figure steps in sequence:
 

@@ -12,10 +12,11 @@ recompiles what has changed since the last run.
 
 Reruns the four pipeline stages in order (does not clean existing outputs or
 force LaTeX recompilation—step 4 runs the normal incremental `latexmk`
-invocation; requires a report-free `figures/layouts/` directory, because step 2
-invokes the unfiltered `anx layout solve` which fails on existing
-`*_report.toml` files; if reports already exist, run the four stages manually,
-replacing step 2 with `anx layout solve <name>` for each layout spec):
+invocation; requires a report-free `[figures].layouts` directory, which
+defaults to `figures/layouts/`, because step 2 invokes the unfiltered
+`anx layout solve` which fails on existing `*_report.toml` files; if reports
+already exist, run the four stages manually, replacing step 2 with
+`anx layout solve <name>` for each layout spec):
 
 1. **`anx sizes sync`** — regenerate font and figure-size TeX files
 2. **`anx layout solve`** — solve all figure layouts

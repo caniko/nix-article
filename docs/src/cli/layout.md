@@ -2,8 +2,8 @@
 
 ## `anx layout solve [figure]`
 
-Runs the FigureFit binary on the TOML layout specs under
-`figures/layouts/`.
+Runs the FigureFit binary on the TOML layout specs under `[figures].layouts`
+(default `figures/layouts/`).
 
 ### Output
 
@@ -21,12 +21,13 @@ Keep `[figure].name` (when set) aligned with the layout spec filename and the
 
 If a `figure` name is given, only the layout spec matching that figure is
 solved. When omitted, `anx layout solve` passes every `.toml` in
-`figures/layouts/` to FigureFit—including previously generated `*_report.toml`
-files, which FigureFit rejects. If `*_report.toml` files already exist, either
-remove them first or pass a named layout spec such as `anx layout solve CF04`.
+`[figures].layouts` (default `figures/layouts/`) to FigureFit—including
+previously generated `*_report.toml` files, which FigureFit rejects. If
+`*_report.toml` files already exist, either remove them first or pass a named
+layout spec such as `anx layout solve CF04`.
 
 ```bash
-# Solve all layout specs (requires a report-free figures/layouts/ directory)
+# Solve all layout specs (requires a report-free [figures].layouts directory; default figures/layouts/)
 anx layout solve
 
 # Solve a single named layout spec (safe when *_report.toml files already exist)
