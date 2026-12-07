@@ -35,14 +35,17 @@ anx layout solve CF04
 
 ## `anx layout check`
 
-Reads `[figures].registry` (by default `figures.toml`) and checks file existence
-(not contents) for each figure's `layout` value under `[figures].layouts`. A
-missing or malformed registry fails with a non-zero exit.
+Reads `[figures].registry` (by default `figures.toml`), skips non-table
+entries, warns on missing or non-string `layout` fields, and checks only
+whether the two paths derived from each `layout` value exist under
+`[figures].layouts` (it does not verify file contents, that a report came from
+a prior solve, or that it matches `[figure].name`). A missing or invalid TOML
+registry fails with a non-zero exit.
 
 ### Checks performed
 
-- `<layouts>/<layout>.toml` exists for every figure entry in the registry.
-- `<layouts>/<layout>_report.toml` exists from a prior solve (matching
-  `[figure].name` or the filename stem).
+- `<layouts>/<layout>.toml` exists on disk.
+- `<layouts>/<layout>_report.toml` exists on disk.
 
-Reports missing layout specs and `_report.toml` files as warnings (exiting `0`).
+Reports missing or non-string `layout` fields and missing spec/report files as
+warnings (exiting `0`).

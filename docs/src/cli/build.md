@@ -26,7 +26,7 @@ replacing step 2 with `anx layout solve <name>` for each layout spec):
 # Incremental compile
 anx build compile
 
-# Full rebuild from scratch
+# Rerun the pipeline
 anx build rebuild
 ```
 

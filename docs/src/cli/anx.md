@@ -45,10 +45,10 @@ placeholders that reject forwarded figure filters; call
 `anx_plot.layout.export_panels()` directly for panel export).
 
 ```bash
-anx figure panels [figure]
+anx figure panels
 anx figure tikz [figure]
-anx figure composites [figure]
-anx figure all [figure]
+anx figure composites
+anx figure all
 ```
 
 See [figure reference](./figure.md).

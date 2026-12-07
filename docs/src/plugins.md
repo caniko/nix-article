@@ -1,5 +1,10 @@
 # Plugin System
 
+<a id="protocol"></a>
+<a id="invocation"></a>
+<a id="input-json"></a>
+<a id="output-json-stdout"></a>
+
 ## Convention
 
 Plugins are standalone `anx-plugin-<name>` executables invoked directly with
@@ -10,6 +15,8 @@ by `anx`, and the `anx` CLI does not yet invoke plugins automatically.
 ```console
 anx-plugin-<name> --plugin-context '<json>'
 ```
+
+<a id="discovery"></a>
 
 ## Configuration
 
