@@ -49,7 +49,7 @@ Small labelled badge (white background, grey border).
 ```python
 abbreviate_label(value: object, domain: str | None = None) -> str
 ```
-Abbreviate `value` if registered; otherwise leave it unchanged.
+Abbreviate `value` if registered; otherwise return `str(value)`.
 
 ```python
 abbreviate_labels(values, domain: str | None = None) -> list[str]
@@ -100,5 +100,5 @@ check_figure_clipping(
     tol: float = 0.01,
 ) -> list[str]
 ```
-Return warning strings for visible artists clipped by the figure boundary
-(empty if clean).
+Return warning strings for figure legends, axis labels, or titles clipped by
+the figure boundary (empty if no clipping was detected in those elements).

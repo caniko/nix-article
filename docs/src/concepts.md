@@ -24,7 +24,7 @@ module = "my_figures.fig1_architecture"
 layout = "CF01"
 ```
 
-- **slug** — short figure identifier for CLI filters
+- **slug** — short figure identifier
 - **number** — composite figure number (e.g. 1 → CF01)
 - **module** — Python module path, importable from the project root
 - **layout** — basename of the FigureFit spec in `figures/layouts/`
@@ -35,36 +35,58 @@ FigureFit uses dynamic programming and TOML layout specs to arrange panels
 into publication-ready composites:
 
 ```toml
-[layout]
-width = 160
-height = 100
+[page]
+width_mm = 160          # linewidth (A4 minus margins)
+max_height_mm = 216     # textheight minus caption reserve
+panel_gap_mm = 2.0      # gap between panels within a group
+group_gap_mm = 4.0      # gap between groups (visual separation)
 
-[[groups]]
-kind = "flexible"
-min_panels = 3
+[figure]
+name = "CF04"
 
-  [[groups.alternatives]]
-  [groups.alternatives.A]
-  aspect = [1.5, 1.0]
+# Panels (flat, referenced by groups)
 
-  [[groups.alternatives]]
-  [groups.alternatives.A]
-  aspect = [1.0, 1.0]
-  [groups.alternatives.B]
-  aspect = [1.0, 1.0]
-  [groups.alternatives.C]
-  aspect = [1.0, 1.0]
+[[panel]]
+id = "A"
+aspect = 0.75           # width / height
+
+[[panel]]
+id = "B"
+aspect = 1.5
+
+[[panel]]
+id = "C"
+aspect = 1.2
+
+# Groups (hierarchy, references panels by ID)
+
+[[group]]
+id = "root"
+kind = "composite"
+children = ["left", "right"]
+
+[[group]]
+id = "left"
+kind = "atomic"
+priority = 1
+panels = ["A"]
+
+[[group]]
+id = "right"
+kind = "atomic"
+priority = 1
+panels = ["B", "C"]
 ```
 
 Run the solver:
 
 ```console
 anx layout solve               # all layouts
-anx layout solve CF01          # single figure
+anx layout solve CF04          # single figure
 ```
 
-The solver writes `CF01_report.toml` beside the spec with panel positions
-and dimensions in millimetres.
+The solver writes `CF04_report.toml` beside the spec with panel positions as
+fractions and dimensions in millimetres.
 
 ## Panel Generation (Python)
 
@@ -83,8 +105,10 @@ def export_panels(output_dir, prefix="CF", **kwargs):
     return _export(panel_fns, output_dir, prefix=prefix)
 ```
 
-`anx figure panels` imports the module and exports each panel at its
-solver-determined print size as SVG and PNG.
+`anx figure panels` is currently a placeholder: its Python handler only prints
+the forwarded arguments and does not accept `--figure`, import registry
+modules, or export files. Call `anx_plot.layout.export_panels` directly for
+panel export.
 
 ### anx-plot Library
 
@@ -101,14 +125,15 @@ solver-determined print size as SVG and PNG.
 
 ## Composite Assembly
 
-After export, `anx figure composites` assembles panel SVGs into the final
-image using placements from the solver report.
+`anx figure composites` is likewise currently a placeholder whose Python
+handler only prints arguments and does not assemble images or accept
+`--figure`.
 
 ## TikZ Compilation
 
-`lualatex` compiles TikZ panels (`.tex` in `figures/layouts/`) for SVG output:
-diagrams can use LaTeX typesetting and the `synbox`/`synarr`/`synlbl` styles
-in `tikz/fonts.tex`.
+`anx figure tikz` compiles `.tex` files from the configured layouts directory
+with `lualatex` (it does not convert the output to SVG): diagrams can use LaTeX
+typesetting and the `synbox`/`synarr`/`synlbl` styles in `tikz/fonts.tex`.
 
 ## Size Synchronisation
 
@@ -127,5 +152,6 @@ rebuild` runs the full pipeline: sync → solve → figures → compile.
 
 ## Plugin Architecture
 
-[Plugins](plugins.md) extend anx: each is an `anx-plugin-<name>` binary on
-`$PATH`, invoked with `--plugin-context <json>`.
+[Plugins](plugins.md) are standalone `anx-plugin-<name>` binaries invoked
+directly with `--plugin-context <json>` (the `anx` CLI does not yet invoke them
+automatically; `[plugins].enabled` in `article.toml` is reserved).

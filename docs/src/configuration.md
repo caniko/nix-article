@@ -8,13 +8,13 @@ Anx searches up from the current directory for the project manifest,
 ```toml
 [article]
 name = "my-article"
-tex-main = "manuscript.tex"
+tex_main = "manuscript.tex"
 ```
 
 | Key        | Default            | Description                        |
 | ---------- | ------------------ | ---------------------------------- |
 | `name`     | `"article"`        | Project name                       |
-| `tex-main` | `"manuscript.tex"` | Main LaTeX file path               |
+| `tex_main` | `"manuscript.tex"` | Main LaTeX file path               |
 
 ## `[figures]` Section
 
@@ -81,9 +81,9 @@ font-panel = 14.0
 | `font-big`        | `10.0`                 | Title/large font size (pt)       |
 | `font-panel`      | `14.0`                 | Panel letter font size (pt)      |
 
-These defaults mirror the canonical `anx_plot.sizing` constants.
-`anx sizes sync` regenerates `tikz/fonts.tex` and `figure_sizes.tex` from
-those Python constants.
+These defaults mirror the canonical `anx_plot.sizing` constants. `[sizing]` is
+not used by `anx sizes sync`; that command reads the Python `anx_plot.sizing`
+constants directly to regenerate `tikz/fonts.tex` and `figure_sizes.tex`.
 
 ## `[plugins]` Section
 
@@ -92,11 +92,12 @@ those Python constants.
 enabled = ["zenodo", "pandoc"]
 ```
 
-| Key       | Default | Description                       |
-| --------- | ------- | --------------------------------- |
-| `enabled` | `[]`    | List of plugin names to activate  |
+| Key       | Default | Description                                               |
+| --------- | ------- | --------------------------------------------------------- |
+| `enabled` | `[]`    | Reserved list of plugin names (not yet read by `anx` CLI) |
 
-Each [plugin](plugins.md) needs an `anx-plugin-<name>` binary on `$PATH`.
+Each [plugin](plugins.md) is packaged as a standalone `anx-plugin-<name>`
+binary invoked directly.
 
 ## Example
 
@@ -105,7 +106,7 @@ Minimal complete configuration:
 ```toml
 [article]
 name = "my-article"
-tex-main = "manuscript.tex"
+tex_main = "manuscript.tex"
 
 [figures]
 registry = "figures.toml"

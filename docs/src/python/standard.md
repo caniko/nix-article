@@ -121,7 +121,8 @@ export_figure(
     prefix: str | None = None,
 ) -> list[Path]
 ```
-Validate required inputs and export the figure described by the spec.
+Check that required input paths exist and export panel files described by the
+spec (does not run validators or assemble a composite).
 
 ```python
 mark_exact_margins(
@@ -205,7 +206,9 @@ place_axes_annotation(
     **text_kw,
 ) -> Artist | None
 ```
-Use the first collision-free deterministic candidate for axes-corner text.
+Use the first collision-free deterministic candidate for axes-corner text; if
+none fits, fall back to the first candidate when `required=True` or return
+`None` otherwise.
 
 ```python
 place_data_annotation(

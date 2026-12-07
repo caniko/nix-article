@@ -26,22 +26,25 @@ For an existing article’s `flake.nix`:
 }
 ```
 
-### Cargo
+### Cargo (from source)
 
 ```console
-cargo install anx
+cargo install --locked --path .
 ```
 
-Cargo installs `anx`. `anx-plot` (Python), `figurefit`, `latexmk`, and
-`lualatex` must be available separately.
+Installs `anx` from a local checkout (not yet published on crates.io).
+`anx-plot` (Python), `figurefit`, `latexmk`, and `lualatex` must be available
+separately.
 
-### Python (anx-plot library only)
+### Python (anx-plot library only, from source)
 
 ```console
-uv add anx-plot
+uv add /path/to/nix-article
 ```
 
-Installs `anx_plot`: drawing primitives, sizing, a colour palette, and export helpers.
+Adds `anx_plot` from a local checkout to the consuming Python project (not yet
+published on PyPI): drawing primitives, sizing, a colour palette, and export
+helpers.
 
 ## Quick Start
 
@@ -63,6 +66,9 @@ my-article/
     panels/             # Generated panel SVGs/PNGs
 ```
 
+Before running a rebuild, create or copy `manuscript.tex` (not created by
+`anx init`) and ensure the `[tools].python` interpreter can import `anx_plot`.
+
 Run the full pipeline:
 
 ```console
@@ -72,7 +78,9 @@ anx build rebuild
 1. `anx sizes sync` — generate `fonts.tex` and `figure_sizes.tex` from
    Python sizing constants
 2. `anx layout solve` — solve all layout TOMLs with FigureFit
-3. `anx figure all` — export matplotlib panels, compile TikZ, assemble composites
+3. `anx figure all` — compile TikZ `.tex` files and invoke the `panels` and
+   `composites` steps (both `panels` and `composites` are currently
+   placeholders; call `anx_plot.layout.export_panels` directly for panel export)
 4. `anx build compile` — compile the LaTeX manuscript
 
 ## Next Steps

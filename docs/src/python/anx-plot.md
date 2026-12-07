@@ -21,7 +21,7 @@ panel export, and CLI commands.
 ## CLI
 
 ```text
-anx-plot panels     Export matplotlib panels at solver-determined dimensions
-anx-plot composites Assemble composite figures from individual panels
+anx-plot panels     Placeholder (currently prints arguments; use anx_plot.layout.export_panels)
+anx-plot composites Placeholder (currently prints arguments; does not yet assemble composites)
 anx-plot sync-sizes Regenerate LaTeX size/font constants from Python sizing
 ```

@@ -46,7 +46,8 @@ significance_bracket(
     lw: float = 0.8,
 ) -> None
 ```
-Bracket two x-positions with a star/text significance label.
+Bracket two x-positions with a star/text significance label (star-style
+brackets are skipped when the label is `"ns"`).
 
 ```python
 annotate_omnibus(
@@ -60,7 +61,8 @@ annotate_omnibus(
     color: str = GREY_DARK,
 ) -> None
 ```
-Place the omnibus test result in a corner (e.g. `"ANOVA: F=12.3, p<0.001"`).
+Place the omnibus test result in a corner (e.g.
+`"ANOVA: F = 12.3, $p < 0.001$"` when `test_name="ANOVA: F"`).
 
 ```python
 heatmap_stars(
