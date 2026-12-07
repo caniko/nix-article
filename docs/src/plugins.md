@@ -39,7 +39,9 @@ Archive via the Zenodo API. Input JSON uses `action`, `paths`, and `metadata`:
 ```
 
 Output JSON on stdout reports `{"success": true, ...}` on success and
-`{"success": false, "error": "message"}` on failure.
+`{"success": false, "error": "message"}` on failure. For `oauth-login`, parse
+only the **last stdout line** as JSON, because progress messages are printed to
+stdout before the final JSON result.
 
 | Action             | Description                                                                   |
 | ------------------ | ----------------------------------------------------------------------------- |

@@ -25,7 +25,7 @@ dir/
 Every config option is populated with a sensible default, except that the
 current `anx init` scaffold writes `tex-main` and hyphenated sizing keys that
 the `article.toml` parser ignores—replace them with the underscore spellings
-(`tex_main`, `line_width_mm`, `text_height_mm`, etc.; see
+(`tex_main`, `page_width_mm`, `page_height_mm`, etc.; see
 [Configuration](../configuration.md)) before editing. Before running
 `anx build compile`, add `manuscript.tex` (`build compile` does not need
 Python); before running `anx build rebuild`, also configure a Python

@@ -8,14 +8,14 @@ Runs the FigureFit binary on the TOML layout specs under
 ### Output
 
 For each layout spec, FigureFit names outputs from `[figure].name` inside the
-TOML:
+TOML (falling back to the layout filename stem when `[figure].name` is unset):
 
 - `<name>_report.toml` — solver results and panel dimensions
 - `<name>_layout.tex` — TikZ code for the composite figure
 
-Keep `[figure].name` aligned with the layout spec filename (and the `layout`
-basename in `figures.toml`), because `anx layout check` looks up
-`<basename>_report.toml` from the registry's `layout` field.
+Keep `[figure].name` (when set) aligned with the layout spec filename and the
+`layout` value in `figures.toml`, because `anx layout check` looks up
+`<layout>_report.toml` under `[figures].layouts`.
 
 ### Optional figure argument
 
@@ -35,15 +35,14 @@ anx layout solve CF04
 
 ## `anx layout check`
 
-Validates the figure paths referenced in `figures.toml` (only registry-referenced
-paths are checked; a missing or malformed `figures.toml` fails with a non-zero
-exit).
+Reads `[figures].registry` (by default `figures.toml`) and checks file existence
+(not contents) for each figure's `layout` value under `[figures].layouts`. A
+missing or malformed registry fails with a non-zero exit.
 
 ### Checks performed
 
-- Every figure referenced in `figures.toml` has a corresponding layout
-  spec at its configured `layout` path.
-- Every referenced layout spec has a matching `<basename>_report.toml` from a
-  prior solve (aligned with `[figure].name`).
+- `<layouts>/<layout>.toml` exists for every figure entry in the registry.
+- `<layouts>/<layout>_report.toml` exists from a prior solve (matching
+  `[figure].name` or the filename stem).
 
 Reports missing layout specs and `_report.toml` files as warnings (exiting `0`).

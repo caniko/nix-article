@@ -26,7 +26,7 @@ For an existing article’s `flake.nix`:
 }
 ```
 
-### Cargo (from source)
+### Cargo
 
 ```console
 cargo install --locked --path .
@@ -36,7 +36,7 @@ Installs `anx` from a local checkout (not yet published on crates.io).
 `anx-plot` (Python), `figurefit`, `latexmk`, and `lualatex` must be available
 separately.
 
-### Python (anx-plot library only, from source)
+### Python (anx-plot library only)
 
 On platforms without a prebuilt `pycairo` wheel, install a C compiler,
 `pkg-config`, and Cairo development headers first:
@@ -45,7 +45,7 @@ On platforms without a prebuilt `pycairo` wheel, install a C compiler,
 uv add /path/to/nix-article
 ```
 
-Adds `anx_plot` from a local checkout to the consuming Python project (not yet
+Adds `anx_plot` from a local source checkout to the consuming Python project (not yet
 published on PyPI): drawing primitives, sizing, a colour palette, and export
 helpers.
 
