@@ -69,7 +69,10 @@ my-article/
 Before running a rebuild, create or copy `manuscript.tex` (not created by
 `anx init`) and ensure the `[tools].python` interpreter can import `anx_plot`.
 
-Run the full pipeline:
+Run the full pipeline (on a report-free `figures/layouts/` directory—`anx build rebuild`
+invokes the unfiltered `anx layout solve`, so if `*_report.toml` files already exist from
+an earlier solve, run a named solve such as `anx layout solve CF04` followed by
+`anx build compile` instead):
 
 ```console
 anx build rebuild
