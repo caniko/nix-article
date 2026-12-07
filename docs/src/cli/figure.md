@@ -9,7 +9,12 @@ export matplotlib panels.
 
 ## `anx figure tikz [figure]`
 
-Compile TikZ `.tex` files with LuaLaTeX (without SVG conversion).
+Compile standalone TikZ `.tex` files from `[figures].layouts` into
+`[figures].panels` with LuaLaTeX (without SVG conversion). The optional
+`figure` argument filters by filename substring; avoid passing a FigureFit
+prefix whose `*_layout.tex` is an include fragment rather than a standalone
+document. LuaLaTeX compilation failures emit a warning and still exit `0`
+without producing a PDF.
 
 ## `anx figure composites [figure]`
 
@@ -22,19 +27,20 @@ composite figures.
 Run the three figure steps in sequence:
 
 1. `panels` — placeholder (does not export panels)
-2. `tikz` — compile TikZ `.tex` files with LuaLaTeX
+2. `tikz` — compile standalone TikZ `.tex` files from `[figures].layouts` into
+   `[figures].panels` with LuaLaTeX (compilation failures only warn and exit `0`)
 3. `composites` — placeholder (does not assemble composites)
 
 ### Optional figure argument
 
-An optional `figure` name is accepted by `anx figure tikz`; `panels` and
-`composites` currently reject forwarded figure filters (so `anx figure all`
-should be called without a figure filter).
+An optional `figure` filename substring is accepted by `anx figure tikz`;
+`panels` and `composites` currently reject forwarded figure filters (so
+`anx figure all` should be called without a figure filter).
 
 ```bash
 # Run all figure steps
 anx figure all
 
-# Compile TikZ for a single figure
-anx figure tikz CF04
+# Compile a single standalone TikZ panel (matches filename substring)
+anx figure tikz diagram_panel
 ```

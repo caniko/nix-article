@@ -38,6 +38,9 @@ separately.
 
 ### Python (anx-plot library only, from source)
 
+On platforms without a prebuilt `pycairo` wheel, install a C compiler,
+`pkg-config`, and Cairo development headers first:
+
 ```console
 uv add /path/to/nix-article
 ```
@@ -69,7 +72,8 @@ my-article/
 Before running a rebuild, create or copy `manuscript.tex` (not created by
 `anx init`) and set up a Python environment that can import `anx_plot`. A fresh
 `anx init` scaffold has no `pyproject.toml`, so either initialize one and add
-`anx_plot`:
+`anx_plot` (on platforms without a prebuilt `pycairo` wheel, ensure a C
+compiler, `pkg-config`, and Cairo development headers are installed first):
 
 ```console
 uv init --bare --python 3.13
@@ -91,9 +95,11 @@ anx build rebuild
 1. `anx sizes sync` — generate `fonts.tex` and `figure_sizes.tex` from
    Python sizing constants
 2. `anx layout solve` — solve all layout TOMLs with FigureFit
-3. `anx figure all` — compile TikZ `.tex` files and invoke the `panels` and
-   `composites` steps (both `panels` and `composites` are currently
-   placeholders; call `anx_plot.layout.export_panels` directly for panel export)
+3. `anx figure all` — compile standalone TikZ `.tex` files from
+   `[figures].layouts` into `[figures].panels` (compilation failures only warn
+   and exit `0`) and invoke the `panels` and `composites` steps (both `panels`
+   and `composites` are currently placeholders; call
+   `anx_plot.layout.export_panels` directly for panel export)
 4. `anx build compile` — compile the LaTeX manuscript
 
 ## Next Steps

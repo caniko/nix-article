@@ -98,10 +98,24 @@ the solved report (e.g. `CF04` for `CF04_report.toml`):
 ```python
 # my_figures/fig4_example.py
 from pathlib import Path
+import matplotlib.pyplot as plt
 from anx_plot.layout import export_panels as _export
 from anx_plot.palette import BLUE, RED
 
-def export_panels(output_dir=Path("figures/panels"), prefix="CF04", **kwargs):
+
+def _draw_overview(ax: plt.Axes) -> None:
+    ax.plot([0, 1, 2], [0, 1, 0.5], color=BLUE)
+
+
+def _draw_detail(ax: plt.Axes) -> None:
+    ax.bar(["a", "b"], [0.4, 0.8], color=RED)
+
+
+def _draw_third(ax: plt.Axes) -> None:
+    ax.scatter([0.2, 0.8], [0.3, 0.7], color=BLUE)
+
+
+def export_panels(output_dir=Path("figures/panels"), prefix="CF04"):
     panel_fns = {
         "A": _draw_overview,
         "B": _draw_detail,
@@ -113,6 +127,16 @@ def export_panels(output_dir=Path("figures/panels"), prefix="CF04", **kwargs):
         prefix=prefix,
         report=Path("figures/layouts/CF04_report.toml"),
     )
+
+
+if __name__ == "__main__":
+    export_panels()
+```
+
+Run it from the article root with the project Python interpreter:
+
+```console
+uv run python my_figures/fig4_example.py
 ```
 
 `anx figure panels` is currently a placeholder: its Python handler only prints
@@ -141,9 +165,10 @@ handler only prints arguments and does not assemble images or accept
 
 ## TikZ Compilation
 
-`anx figure tikz` compiles `.tex` files from the configured layouts directory
-with `lualatex` (it does not convert the output to SVG): diagrams can use LaTeX
-typesetting and the `synbox`/`synarr`/`synlbl` styles in `tikz/fonts.tex`.
+`anx figure tikz` compiles standalone `.tex` files from `[figures].layouts` into
+`[figures].panels` with `lualatex` (without SVG conversion; compilation failures
+warn and exit `0`): diagrams can use LaTeX typesetting and the
+`synbox`/`synarr`/`synlbl` styles in `tikz/fonts.tex`.
 
 ## Size Synchronisation
 
@@ -152,8 +177,9 @@ Run `anx sizes sync` to regenerate:
 
 - **`tikz/fonts.tex`** — `\synSmall`, `\synBase`, `\synLabel`, `\synTitle` macros
   and TikZ styles matching Python font sizes
-- **`figure_sizes.tex`** — `\linewidth`, `\maxfigheight`, and `\setkeys{Gin}`
-  defaults for native-resolution inclusion without scaling
+- **`figure_sizes.tex`** — sets default `\setkeys{Gin}` graphics width to the
+  existing `\linewidth`, preserves aspect ratio (`keepaspectratio`), and defines
+  `\maxfigheight`
 
 ## LaTeX Compilation
 

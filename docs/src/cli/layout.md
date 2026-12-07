@@ -38,4 +38,4 @@ Validates the figure registry in `figures.toml`.
   spec in `figures/layouts/`.
 - Every layout spec has a generated `_report.toml` from a prior solve.
 
-Exits with a non-zero status and lists all problems found.
+Reports missing layout specs and `_report.toml` files as warnings (exiting `0`).

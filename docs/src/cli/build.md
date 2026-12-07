@@ -18,7 +18,7 @@ layout spec). Runs the following steps in order:
 
 1. **`anx sizes sync`** — regenerate font and figure-size TeX files
 2. **`anx layout solve`** — solve all figure layouts
-3. **`anx figure all`** — compile TikZ `.tex` files via LuaLaTeX and invoke the placeholder `panels` and `composites` steps
+3. **`anx figure all`** — compile standalone TikZ `.tex` files from `[figures].layouts` into `[figures].panels` via LuaLaTeX (compilation failures only warn and exit `0`) and invoke the placeholder `panels` and `composites` steps
 4. **`anx build compile`** — final LaTeX compilation
 
 ```bash

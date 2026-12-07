@@ -22,9 +22,10 @@ dir/
 
 ## Defaults
 
-Every config option is populated with a sensible default so the project
-compiles out of the box. Edit `article.toml` and `figures.toml` to match
-your content.
+Every config option is populated with a sensible default. Before compiling or
+rebuilding, add `manuscript.tex` and configure a Python environment with
+`anx_plot` as shown in [Getting Started](../getting-started.md#quick-start),
+then edit `article.toml` and `figures.toml` to match your content.
 
 ## Idempotency
 
