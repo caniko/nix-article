@@ -104,6 +104,7 @@ def export_panels(output_dir, prefix="CF04", **kwargs):
     panel_fns = {
         "A": _draw_overview,
         "B": _draw_detail,
+        "C": _draw_third,
     }
     return _export(panel_fns, output_dir, prefix=prefix)
 ```
